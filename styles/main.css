@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Brahiam Barbershop — Modern Luxury Editorial Design System
+   Inspiração: The Artisan Barber Co. + Haus Barbershop
+   Produzido por RN Designs (@rn_designs_slz)
+   ========================================================================== */
+
+:root {
+  --dark: #111113;
+  --dark-soft: #1B1B1F;
+  --light: #F8F7F4;
+  --white: #FFFFFF;
+  --gold: #C89B4B;
+  --gold-hover: #DDB162;
+  --text-dark: #141416;
+  --text-muted: #5C5852;
+  --text-light: #F5F4F0;
+  --text-light-muted: #C6C2BA;
+  --border-light: rgba(20, 20, 22, 0.1);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --whatsapp: #25D366;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --container: 1140px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: var(--font-sans); background: var(--light); color: var(--text-dark); }
+body { overflow-x: hidden; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 10px; background: var(--gold); color: var(--dark);
+  font-weight: 700; padding: 12px 20px; border-radius: 6px; z-index: 2000;
+}
+.skip-link:focus { left: 16px; }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+/* TOPBAR */
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  background: rgba(17, 17, 19, 0.94); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-dark); color: var(--text-light);
+}
+.topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-name { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.34em; color: var(--white); text-transform: uppercase; }
+.brand-sub { font-size: 0.62rem; letter-spacing: 0.42em; color: var(--gold); text-transform: uppercase; margin-top: 3px; }
+
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-light-muted); transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+
+.btn-pill-gold {
+  min-height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--gold); color: var(--dark); font-size: 0.88rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-pill-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
+
+.btn-pill-outline {
+  min-height: 48px; padding: 0 24px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.4); color: var(--white); font-size: 0.92rem; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-pill-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(200,155,75,0.1); }
+
+.menu-toggle {
+  display: none; width: 44px; height: 44px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2); color: var(--white); align-items: center; justify-content: center;
+}
+.mobile-nav { display: none; background: #141417; padding: 18px 24px 24px; border-bottom: 1px solid var(--border-dark); }
+.mobile-nav.is-open { display: block; }
+.mobile-nav a { display: flex; align-items: center; min-height: 46px; color: var(--text-light); border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+/* HERO (Artisan Barber Co. centered editorial impact) */
+.hero {
+  position: relative; min-height: 590px; display: flex; align-items: center;
+  color: var(--white); background: var(--dark); padding-bottom: 96px;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(17,17,19,0.72) 0%, rgba(17,17,19,0.68) 55%, rgba(17,17,19,0.9) 100%);
+}
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 780px; margin: 0 auto; padding: 84px 0 36px; }
+.hero-badge {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(200,155,75,0.45); background: rgba(17,17,19,0.6);
+  padding: 7px 16px; border-radius: 999px; margin-bottom: 22px;
+}
+.hero h1 {
+  font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 18px; text-transform: uppercase;
+}
+.hero p { font-size: 1.06rem; color: #E4E1DB; max-width: 580px; margin: 0 auto 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+/* 3 FLOATING PILLAR CARDS OVERLAPPING HERO (Assinatura The Artisan Barber Co.) */
+.pillars-wrap { position: relative; z-index: 5; margin-top: -76px; padding-bottom: 72px; }
+.pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pillar-card {
+  background: var(--white); border-radius: 14px; padding: 34px 28px; text-align: center;
+  box-shadow: 0 22px 48px rgba(17, 17, 19, 0.12); border: 1px solid var(--border-light);
+  transition: transform 0.22s ease;
+}
+.pillar-card:hover { transform: translateY(-4px); }
+.pillar-card.is-featured { background: var(--dark); color: var(--white); border-color: var(--gold); }
+.pillar-icon {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 18px;
+  background: rgba(200, 155, 75, 0.14); color: var(--gold);
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800;
+}
+.pillar-card h2 { font-family: var(--font-serif); font-size: 1.28rem; margin-bottom: 10px; }
+.pillar-card p { font-size: 0.92rem; color: var(--text-muted); }
+.pillar-card.is-featured p { color: var(--text-light-muted); }
+
+/* SEÇÃO CLARA SERVIÇOS */
+.section-light { background: var(--light); padding: 76px 0; }
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+.section-kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: block; }
+.section-head h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.4vw, 2.7rem); color: var(--text-dark); margin-bottom: 12px; }
+.section-head p { color: var(--text-muted); font-size: 0.98rem; }
+
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.service-box {
+  background: var(--white); border: 1px solid var(--border-light); border-radius: 12px;
+  padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.service-box:hover { border-color: var(--gold); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+.service-box h3 { font-family: var(--font-serif); font-size: 1.24rem; margin-bottom: 6px; }
+.service-box p { font-size: 0.9rem; color: var(--text-muted); }
+.service-link {
+  flex-shrink: 0; min-height: 42px; padding: 0 16px; border-radius: 999px;
+  background: var(--dark); color: var(--white); font-size: 0.84rem; font-weight: 600;
+  display: inline-flex; align-items: center;
+}
+.service-link:hover { background: var(--gold); color: var(--dark); }
+
+/* PORTFÓLIO REAL (6 cortes do @brahiambarbearia) */
+.section-dark { background: var(--dark); color: var(--text-light); padding: 84px 0; }
+.section-dark .section-head h2 { color: var(--white); }
+.section-dark .section-head p { color: var(--text-light-muted); }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.portfolio-item {
+  border-radius: 12px; overflow: hidden; background: var(--dark-soft);
+  border: 1px solid var(--border-dark); transition: transform 0.25s, border-color 0.25s;
+}
+.portfolio-item:hover { transform: translateY(-4px); border-color: var(--gold); }
+.portfolio-item img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; }
+.portfolio-item figcaption { padding: 14px 16px; font-size: 0.88rem; font-weight: 600; text-align: center; color: var(--text-light); }
+.center-cta { margin-top: 38px; display: flex; justify-content: center; }
+
+/* 2 UNIDADES EM SÃO LUÍS */
+.units-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.unit-card {
+  background: var(--white); border: 1px solid var(--border-light); border-radius: 14px;
+  padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+}
+.unit-tag { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.unit-card h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: 6px 0 10px; }
+.unit-card p { font-size: 0.94rem; color: var(--text-muted); }
+.unit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-dark-pill {
+  min-height: 44px; padding: 0 20px; border-radius: 999px;
+  background: var(--dark); color: var(--white); font-size: 0.86rem; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-dark-pill:hover { background: var(--gold); color: var(--dark); }
+
+/* FOOTER + LGPD */
+.footer { background: var(--dark); color: var(--text-light); padding: 60px 0 30px; border-top: 1px solid var(--border-dark); }
+.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--border-dark); }
+.footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 0.82rem; color: var(--text-light-muted); }
+.legal-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.legal-links button { color: var(--text-light-muted); text-decoration: underline; font-size: 0.82rem; }
+.legal-links button:hover { color: var(--gold); }
+
+.whatsapp-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 850; width: 58px; height: 58px;
+  border-radius: 50%; background: var(--whatsapp); color: #0B1B10;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.cookie-banner {
+  position: fixed; left: 20px; bottom: 20px; max-width: 430px; z-index: 950;
+  background: #18181B; color: var(--text-light); border: 1px solid rgba(200,155,75,0.45);
+  border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+}
+.cookie-banner[hidden], .legal-modal[hidden] { display: none; }
+.cookie-banner p { font-size: 0.84rem; color: var(--text-light-muted); margin-bottom: 14px; }
+.cookie-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cookie-btn-accept { min-height: 38px; padding: 0 16px; background: var(--gold); color: var(--dark); font-weight: 700; font-size: 0.82rem; border-radius: 6px; }
+.cookie-btn-decline { min-height: 38px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.25); color: var(--white); font-size: 0.82rem; border-radius: 6px; }
+
+.legal-modal { position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.legal-dialog { background: #18181B; color: var(--text-light); border: 1px solid rgba(200,155,75,0.45); border-radius: 12px; max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 26px; }
+.legal-dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-dark); }
+.legal-dialog-head h2 { font-family: var(--font-serif); color: var(--gold); font-size: 1.4rem; }
+.legal-close { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: var(--white); }
+.legal-body { display: flex; flex-direction: column; gap: 12px; font-size: 0.92rem; color: var(--text-light-muted); }
+
+@media (max-width: 900px) {
+  .nav-links, .topbar .btn-pill-gold { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .pillars-grid, .services-grid, .units-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .pillars-wrap { margin-top: -40px; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 18px; }
+  .service-box { flex-direction: column; align-items: flex-start; }
+  .service-link { width: 100%; justify-content: center; }
+  .cookie-banner { left: 14px; right: 14px; bottom: 86px; max-width: none; }
+}
